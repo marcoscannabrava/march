@@ -1,6 +1,8 @@
 ---
 name: explain
 description: Explains code, a system, or a concept in plain words for a reader new to the codebase. Use whenever the user says "explain", "how does X work", "walk me through X", "what is X", or "why does X", or runs /explain.
+context: fork
+agent: Explore
 ---
 
 # Explain
