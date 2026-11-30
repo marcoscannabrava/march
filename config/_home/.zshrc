@@ -18,3 +18,7 @@ esac
 # Android SDK
 export ANDROID_HOME=$HOME/Android/Sdk
 export PATH=$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/marcos/.local/bin:$PATH"

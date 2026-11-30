@@ -15,6 +15,7 @@ running system at once**. There is no deploy step.
 
 - Edit an already-linked file → the change is live. Reload the affected program (below).
 - Add a new file under `config/` or `scripts/` → run `./install.sh -s` to link it.
+- External CLIs that write straight into `~/.config/` (e.g. `omarchy plugin clone`, `omarchy hook install`) → move the created files into `config/` here, symlink them back into `~/.config/`, and verify with `./install/doctor.sh`.
 - Rename or delete a file → the old symlink dangles. `install/doctor.sh` will not catch it;
   remove the stale target by hand.
 

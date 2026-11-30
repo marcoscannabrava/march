@@ -91,6 +91,9 @@
   "plugins": [
     {
       "id": "marcos.app-switcher"
+    },
+    {
+      "id": "marcos.battery-warnings"
     }
   ],
   "version": 1

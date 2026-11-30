@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "marcos.battery-warnings",
+  "name": "Battery Warnings",
+  "version": "1.0.0",
+  "author": "Marcos",
+  "description": "Extra low battery warnings at 20% and 5% alongside omarchy.battery (10%)",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "Service.qml"
+  }
+}
