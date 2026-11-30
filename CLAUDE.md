@@ -69,6 +69,8 @@ For behavior, run the real thing: `timer 5s`, `/usr/local/lib/march/backup --dry
 - `omarchy/` — submodule, currently uninitialized. Only `./install.sh -o` populates it. Do not
   `git submodule update` as a side effect of other work.
 - `config/_home/.claude/.credentials.json` — gitignored OAuth token. Never read, print, or commit it.
+- Work and secret config lives in the private `~/code/dotfiles` repo. This repo is public, so do
+  not add it here.
 
 ## Commits
 
