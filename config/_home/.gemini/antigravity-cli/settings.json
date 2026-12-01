@@ -19,5 +19,9 @@
     "/home/marcos/code/notes",
     "/home/marcos/code/sandbox/codegraph-bench"
   ],
-  "notifications": true
+  "notifications": true,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh"
+  }
 }
