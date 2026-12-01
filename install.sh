@@ -39,8 +39,11 @@ usage() {
     echo "  -w, --wallpapers     Install wallpapers and splashscreen"
     echo "  -k, --keymap         Install keymap configuration"
     echo "  -a, --agents         Link own skills (all agents)"
+    echo "  -v, --vscode         Install VSCode extensions"
+    echo "  -e, --webapps        Install webapps"
+    echo "  -b, --backups        Install backup systemd timers"
     echo ""
-    echo "Example: $0 -pswka # installs packages, symlinks files, wallpapers, keymap, and agent skills"
+    echo "Example: $0 -pswkaveb # installs everything"
     echo ""
     echo "Check machine drift with: install/doctor.sh"
     exit 0
@@ -52,10 +55,13 @@ SYMLINK_FILES=false
 INSTALL_WALLPAPERS_AND_SPLASHSCREEN=false
 INSTALL_KEYMAP=false
 WIRE_AGENTS=false
+INSTALL_VSCODE=false
+INSTALL_WEBAPPS=false
+INSTALL_BACKUPS=false
 
 if [ $# -eq 0 ]; then usage; fi
 
-while getopts "poswkah" option; do
+while getopts "poswkavebh" option; do
     case $option in
         p)
             log_purple "-packages: package installation...\n\n"
@@ -80,6 +86,18 @@ while getopts "poswkah" option; do
         a)
             log_purple "-agents: linking agent skills...\n\n"
             WIRE_AGENTS=true
+            ;;
+        v)
+            log_purple "-vscode: VSCode extensions...\n\n"
+            INSTALL_VSCODE=true
+            ;;
+        e)
+            log_purple "-webapps: webapps installation...\n\n"
+            INSTALL_WEBAPPS=true
+            ;;
+        b)
+            log_purple "-backups: backup timers...\n\n"
+            INSTALL_BACKUPS=true
             ;;
         h|*)
             usage
@@ -198,24 +216,21 @@ if [ $INSTALL_KEYMAP = true ]; then
     install/keymap.sh
 fi
 
-read -p "Do you want to install VSCode extensions? (y/n): " install_vscode
-if [[ "$install_vscode" =~ ^[Yy]$ ]]; then
+if [ $INSTALL_VSCODE = true ]; then
     log_purple "##########################################"
     log_purple "######## installing VSCode extensions ####"
     log_purple "##########################################\n"
     install/vscode_extensions.sh
 fi
 
-read -p "Do you want to install webapps? (y/n): " install_webapps
-if [[ "$install_webapps" =~ ^[Yy]$ ]]; then
+if [ $INSTALL_WEBAPPS = true ]; then
     log_purple "##########################################"
     log_purple "######### installing webapps #############"
     log_purple "##########################################\n"
     install/webapps.sh
 fi
 
-read -p "Do you want to install the backup systemd timers? Be sure to update the scripts. (y/n): " install_backups
-if [[ "$install_backups" =~ ^[Yy]$ ]]; then
+if [ $INSTALL_BACKUPS = true ]; then
     log_purple "##########################################"
     log_purple "######### installing backup timers #######"
     log_purple "##########################################\n"

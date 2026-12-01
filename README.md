@@ -7,7 +7,7 @@
 ./install.sh -o
 
 # installs customizations
-./install.sh -pswka
+./install.sh -pswkaveb
 
 # reports drift between this repo and the machine
 ./install/doctor.sh

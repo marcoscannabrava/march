@@ -1,0 +1,23 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "model": "Gemini 4 Neon (Medium)",
+  "permissions": {
+    "allow": [
+      "command(find . -maxdepth 3 -not -path '*/.*' -not -path './node_modules*' -not -path './target*')",
+      "command(rg)",
+      "command(git status)",
+      "command(git log)",
+      "command(git show)",
+      "command(echo)",
+      "command(head)"
+    ]
+  },
+  "trustedWorkspaces": [
+    "/home/marcos/code/march",
+    "/home/marcos/code/rize/mono",
+    "/home/marcos/code/agent-dancefloor",
+    "/home/marcos/code/notes",
+    "/home/marcos/code/sandbox/codegraph-bench"
+  ],
+  "notifications": true
+}
