@@ -1,0 +1,23 @@
+{
+  "desktop-notifications": {
+    "PreToolUse": [
+      {
+        "matcher": "ask_question",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "./notify.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "./notify.sh",
+        "timeout": 5
+      }
+    ]
+  }
+}
