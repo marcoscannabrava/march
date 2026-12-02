@@ -5,7 +5,6 @@ set -u
 argument=${1:-}
 title="Codex needs your input"
 message="Open the terminal to continue."
-sound_file="/usr/share/sounds/freedesktop/stereo/message-new-instant.oga"
 
 # Existing Codex sessions may still have the previous argv loaded.
 if [[ "$argument" == "--complete" ]]; then
@@ -22,7 +21,6 @@ if [[ "$argument" != "--input" ]]; then
   fi
 
   title="Codex is ready"
-  sound_file="/usr/share/sounds/freedesktop/stereo/complete.oga"
   message=$(jq -r '
     (."last-assistant-message" // "Turn complete" | tostring)
     | gsub("[\\r\\n\\t]+"; " ")
@@ -31,15 +29,4 @@ if [[ "$argument" != "--input" ]]; then
   ' <<<"$argument")
 fi
 
-notify-send \
-  --urgency=normal \
-  --app-name=Codex \
-  --icon=dialog-information \
-  "$title" \
-  "$message"
-
-if command -v canberra-gtk-play >/dev/null 2>&1; then
-  canberra-gtk-play --file="$sound_file" --description="$title" >/dev/null 2>&1
-elif command -v pw-play >/dev/null 2>&1; then
-  pw-play "$sound_file" >/dev/null 2>&1
-fi
+exec "$HOME/.config/foot/notify.sh" "$title" "$message" "Codex"

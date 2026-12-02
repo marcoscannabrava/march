@@ -12,5 +12,7 @@ busy="$(jq '[.background_tasks // [] | .[]
   | select(.status == "running" or .status == "pending")] | length' <<<"$input")"
 [[ "${busy:-0}" -gt 0 ]] && exit 0
 
-notify-send "✅ Claude Code" "$(basename "$PWD"): Claude finished your task"
-paplay /usr/share/sounds/freedesktop/stereo/complete.oga
+exec "$HOME/.config/foot/notify.sh" \
+  "✅ Claude Code" \
+  "$(basename "$PWD"): Claude finished your task" \
+  "Claude Code"
