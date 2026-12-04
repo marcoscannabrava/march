@@ -28,7 +28,7 @@ ZSH_HIGHLIGHT_STYLES[comment]='fg=7'
 export HOMEBREW_NO_ANALYTICS=1
 
 # Rails, Ruby, NodeJs, Rust uses the local `bin` folder to store binstubs.
-export PATH="$HOME/.local/bin:./bin:./node_modules/.bin:${PATH}:/usr/local/sbin:$HOME/.cargo/bin"
+export PATH="$HOME/.local/bin:${PATH}:/usr/local/sbin:$HOME/.cargo/bin:./bin:./node_modules/.bin"
 
 # load user ~/.aliases
 [[ -f "$HOME/zsh/.aliases" ]] && source "$HOME/zsh/.aliases"
