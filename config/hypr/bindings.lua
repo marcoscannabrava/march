@@ -87,11 +87,13 @@ o.bind("SUPER + CTRL + ALT + LEFT", "Move window to previous workspace", slot_ac
 o.bind("SUPER + CTRL + ALT + DOWN", "Move window to empty workspace", slot_action(o.workspaces.move_window, first_empty_slot))
 
 -- Extra workspaces, one set per monitor
-local function on_extra(n, dsp)
+local function on_extra(n, dsp, opts)
   return function()
     local monitor = hl.get_active_monitor()
     if monitor then
-      hl.dispatch(dsp({ workspace = "name:" .. monitor.name .. "-extra" .. n }))
+      local args = { workspace = "name:" .. monitor.name .. "-extra" .. n }
+      for k, v in pairs(opts or {}) do; args[k] = v; end
+      hl.dispatch(dsp(args))
     end
   end
 end
@@ -102,8 +104,8 @@ hl.unbind("SUPER + SHIFT + code:20") -- was: shrink window up
 hl.unbind("SUPER + SHIFT + code:21") -- was: expand window down
 o.bind("SUPER + code:20", "Extra workspace 1", on_extra(1, hl.dsp.focus))
 o.bind("SUPER + code:21", "Extra workspace 2", on_extra(2, hl.dsp.focus))
-o.bind("SUPER + SHIFT + code:20", "Move window to extra workspace 1", on_extra(1, hl.dsp.window.move))
-o.bind("SUPER + SHIFT + code:21", "Move window to extra workspace 2", on_extra(2, hl.dsp.window.move))
+o.bind("SUPER + SHIFT + code:20", "Move window silently to extra workspace 1", on_extra(1, hl.dsp.window.move, { follow = false }))
+o.bind("SUPER + SHIFT + code:21", "Move window silently to extra workspace 2", on_extra(2, hl.dsp.window.move, { follow = false }))
 
 -- Resize windows
 hl.unbind("SUPER + SHIFT + CTRL + RIGHT") -- was: move window to right monitor

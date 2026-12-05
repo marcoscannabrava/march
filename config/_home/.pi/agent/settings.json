@@ -1,4 +1,6 @@
 {
+  "collapseChangelog": true,
+  "quietStartup": true,
   "lastChangelogVersion": "0.85.1",
   "theme": "dark",
   "defaultProvider": "moonshotai",

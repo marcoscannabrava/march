@@ -3,10 +3,10 @@
 # Antigravity CLI passes session JSON on stdin.
 input=$(cat)
 
-IFS=$'\t' read -r model effort used cwd branch < <(jq -r '[
+IFS=$'\t' read -r model used mode cwd branch < <(jq -r '[
     .model.display_name // "?",
-    .model.effort // "-",
     (.context_window.used_percentage // 0 | floor),
+    (.cycle_mode | if . == null or . == "" then "-" else . end),
     .workspace.current_dir // .cwd // ".",
     .vcs.branch // ""
 ] | @tsv' <<< "$input")
@@ -17,4 +17,7 @@ if [ -z "$branch" ]; then
 fi
 [ -n "$branch" ] && branch=" ($branch)"
 
-printf '%s · %s · %s%% ctx · %s%s' "$model" "$effort" "$used" "${cwd/#$HOME/\~}" "$branch"
+mode_prefix=""
+[ "$mode" != "-" ] && mode_prefix="[$mode] · "
+
+printf '%s%s · %s%% ctx · %s%s' "$mode_prefix" "$model" "$used" "${cwd/#$HOME/\~}" "$branch"
