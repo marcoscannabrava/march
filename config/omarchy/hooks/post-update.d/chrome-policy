@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# Omarchy migrations can recreate Chrome's managed policy directory on update.
+REPO_DIR="$(dirname "$(dirname "$(dirname "$(dirname "$(dirname "$(readlink -f "$0")")")")")")"
+
+"$REPO_DIR/install/chrome_policy.sh"

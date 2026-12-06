@@ -88,6 +88,16 @@ echo "== keymap and branding =="
 check_link install/keymap.keyd.conf /etc/keyd/default.conf
 check_link branding/about.txt "$HOME/.config/omarchy/branding/about.txt"
 check_copy branding/logo.png /usr/share/plymouth/themes/omarchy/logo.png
+check_link branding/Logo.qml /usr/share/omarchy/default/splash/ui/Logo.qml
+check_link branding/logo.png /var/lib/omarchy/login/shutdown.png
+check_link branding/logo.png /usr/share/plymouth/themes/omarchy/shutdown.png
+
+echo "== chrome policy =="
+if [ -e /etc/opt/chrome/policies/managed ] || [ -L /etc/opt/chrome/policies/managed ]; then
+    fail "drift" "/etc/opt/chrome/policies/managed exists (run install/chrome_policy.sh)"
+else
+    pass "/etc/opt/chrome/policies/managed absent"
+fi
 
 echo "== dangling march links =="
 for file in /usr/local/lib/march/* "$HOME/.claude/skills"/* "$HOME/.codex/skills"/* "$HOME/.agents/skills"/*; do
