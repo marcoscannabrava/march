@@ -15,9 +15,9 @@ IFS=$'\t' read -r model used mode cwd branch < <(jq -r '[
 if [ -z "$branch" ]; then
     branch=$(git -C "$cwd" --no-optional-locks branch --show-current 2>/dev/null)
 fi
-[ -n "$branch" ] && branch=" ($branch)"
+[ -n "$branch" ] && branch="($branch)"
 
 mode_prefix=""
-[ "$mode" != "-" ] && mode_prefix="[$mode] · "
+[ "$mode" != "-" ] && mode_prefix="[$mode]"
 
-printf '%s%s · %s%% ctx · %s%s' "$mode_prefix" "$model" "$used" "${cwd/#$HOME/\~}" "$branch"
+printf '%s %s · %s%% ctx %s %s' "$mode_prefix" "$model" "$used" "${cwd/#$HOME/\~}" "$branch"
