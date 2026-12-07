@@ -6,7 +6,7 @@ hl.unbind("SUPER + T") -- was: toggle floating
 o.bind("SUPER + T", "Terminal", { launch = "xdg-terminal-exec" })
 
 -- Apps: focus if open, else launch
-o.bind("SUPER + E", "File manager", { launch = "nautilus --new-window", focus = "^org.gnome.Nautilus$" })
+o.bind("SUPER + E", "File manager", { launch = "folio", focus = "^folio$" })
 o.bind("SUPER + B", "Browser", { launch = "omarchy-launch-browser", focus = "^google-chrome$" })
 o.bind("SUPER + SHIFT + ESCAPE", "Activity", { tui = "btop" })
 hl.unbind("SUPER + S") -- was: toggle scratchpad
