@@ -8,7 +8,6 @@
   "defaultThinkingLevel": "high",
   "tuiMode": "regular",
   "packages": [
-    "npm:pi-web-access",
     "npm:pi-subagents",
     "npm:@juicesharp/rpiv-todo",
     "npm:@juicesharp/rpiv-ask-user-question"
