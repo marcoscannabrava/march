@@ -14,7 +14,6 @@ The reader is smart but new to this codebase and this field. Use simple words. D
 - Follow the path from input to output. Note what goes in, what comes out, and what it touches.
 - If the question is not clear, ask a clarifying question.
 - If you are not sure about a link between parts, say so. Do not invent one.
-- For a large area, send multiple Explore agents, one per part. If their reports conflict, read the code yourself.
 
 ## Output
 Fit the length to the question. A small question may need only the TL;DR. Skip empty sections. This is output is guidance only and doesn't need to be followed exactly. Use your judgment.
