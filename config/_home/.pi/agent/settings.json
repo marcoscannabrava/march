@@ -1,16 +1,19 @@
 {
   "collapseChangelog": true,
-  "quietStartup": true,
-  "lastChangelogVersion": "0.85.1",
-  "theme": "dark",
-  "defaultProvider": "moonshotai",
-  "defaultModel": "kimi-k3",
+  "defaultModel": "qwen4:35b-a3b",
+  "defaultProvider": "ollama",
   "defaultThinkingLevel": "high",
-  "tuiMode": "regular",
+  "hideThinkingBlock": false,
+  "lastChangelogVersion": "1.8.0",
   "packages": [
-    "npm:pi-subagents",
+    "npm:pi-subagents@latest",
     "npm:@juicesharp/rpiv-todo",
     "npm:@juicesharp/rpiv-ask-user-question"
   ],
-  "hideThinkingBlock": false
+  "quietStartup": true,
+  "theme": "dark",
+  "tuiMode": "regular",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.67.0"
+  }
 }

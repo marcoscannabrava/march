@@ -1,6 +1,7 @@
 {
   "allowNonWorkspaceAccess": true,
   "model": "Gemini 4 Neon (Medium)",
+  "notifications": true,
   "permissions": {
     "allow": [
       "command(find . -maxdepth 3 -not -path '*/.*' -not -path './node_modules*' -not -path './target*')",
@@ -12,20 +13,24 @@
       "command(head)"
     ]
   },
-  "trustedWorkspaces": [
-    "/home/marcos/code/march",
-    "/home/marcos/code/rize/mono",
-    "/home/marcos/code/agent-dancefloor",
-    "/home/marcos/code/notes",
-    "/home/marcos/code/sandbox/codegraph-bench"
-  ],
-  "notifications": true,
   "statusLine": {
     "type": "command",
     "command": "~/.gemini/antigravity-cli/statusline.sh"
   },
   "title": {
     "type": "command",
-    "command": "~/.gemini/antigravity-cli/title.sh"
-  }
+    "command": "~/.gemini/antigravity-cli/title.sh",
+    "enabled": true
+  },
+  "trustedWorkspaces": [
+    "/home/marcos/code/march",
+    "/home/marcos/code/rize/mono",
+    "/home/marcos/code/agent-dancefloor",
+    "/home/marcos/code/notes",
+    "/home/marcos/code/sandbox/codegraph-bench",
+    "/home/marcos/code/rize",
+    "/home/marcos/code",
+    "/home/marcos/code/rize/ai_usage",
+    "/home/marcos/code/rize/psyque-cms"
+  ]
 }
